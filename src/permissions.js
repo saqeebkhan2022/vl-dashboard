@@ -1,0 +1,4 @@
+export const PERMISSIONS=Object.freeze({OVERVIEW:'OVERVIEW',REGISTRATION:'REGISTRATION',IB_AGREEMENT:'IB_AGREEMENT',CAREER:'CAREER',APPLICANT:'APPLICANT',ARTICLE:'ARTICLE',WEBINAR:'WEBINAR',BROKER:'BROKER',USER_MANAGEMENT:'USER_MANAGEMENT',AUDIT:'AUDIT'});
+export const pagePermissions={overview:PERMISSIONS.OVERVIEW,registrations:PERMISSIONS.REGISTRATION,agreements:PERMISSIONS.IB_AGREEMENT,careers:PERMISSIONS.CAREER,applicants:PERMISSIONS.APPLICANT,articles:PERMISSIONS.ARTICLE,webinars:PERMISSIONS.WEBINAR,brokers:PERMISSIONS.BROKER,users:PERMISSIONS.USER_MANAGEMENT,audit:PERMISSIONS.AUDIT};
+export const hasPermission=(user,key)=>Array.isArray(user?.permissions)&&user.permissions.includes(pagePermissions[key]||key);
+export const allowedPages=user=>Object.keys(pagePermissions).filter(key=>hasPermission(user,key)&&(key!=='agreements'||user?.role==='SUPER_ADMIN'));
